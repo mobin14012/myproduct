@@ -1,0 +1,133 @@
+{
+  "categories": [
+    { "slug": "productivity", "name": "Productivity" },
+    { "slug": "study-focus", "name": "Study & focus" },
+    { "slug": "reading", "name": "Reading" }
+  ],
+  "platforms": [
+    { "slug": "windows", "name": "Windows" },
+    { "slug": "chrome", "name": "Chrome" },
+    { "slug": "brave", "name": "Brave" }
+  ],
+  "products": [
+    {
+      "slug": "tend",
+      "name": "Tend",
+      "category_slug": "productivity",
+      "platform_slugs": ["windows"],
+      "short_description": "A calm home for your tasks and notes, with a floating widget that keeps your day close at hand.",
+      "description": "Give your to-dos and the things you want to remember a home. Organise tasks with lists, priorities and due dates. Open the floating widget to check something off or edit a note without losing your place. Tasks and notes stay on your PC; optional voice capture sends audio to the transcription provider you choose.",
+      "tagline": "A little room to think.",
+      "keywords": ["to-do", "task manager", "notes", "floating widget", "voice capture", "desktop"],
+      "icon": "/media/tend/tend.svg",
+      "theme": "mint",
+      "screenshots": [
+        { "url": "/media/tend/tasks.webp", "alt": "Tend’s Today view with tasks, priorities and daily progress.", "width": 1400, "height": 950 },
+        { "url": "/media/tend/widget.webp", "alt": "Tend’s floating task widget with a Notes button.", "width": 430, "height": 570 },
+        { "url": "/media/tend/notes.webp", "alt": "Tend’s Notes editor with a saved note open.", "width": 1025, "height": 725 }
+      ],
+      "requirements": "Windows 10 or 11, 64-bit.",
+      "installation": "Run the Windows setup file, then open Tend from the Start menu. You can install version 1.2.1 over 1.2.0 to keep your existing tasks, notes, lists and settings.",
+      "limitations": "The installer is unsigned and Windows may show a SmartScreen warning. Notes are stored locally without encryption.",
+      "website_url": "https://mobin14012.github.io/tend/",
+      "documentation_url": "https://github.com/mobin14012/tend#readme",
+      "support_url": "https://github.com/mobin14012/tend/issues",
+      "featured": true,
+      "created_at": "2026-12-03T05:26:26Z",
+      "updated_at": "2026-12-20T10:53:31Z",
+      "releases": [
+        {
+          "version": "1.2.1",
+          "published_at": "2026-12-20T10:53:31Z",
+          "notes": "Version 1.2.1 brings your notes to the floating widget. Update Tend to open, edit, and save notes right where you’re working.",
+          "notes_url": "https://github.com/mobin14012/tend/releases/tag/v1.2.1",
+          "files": [{ "id": "tend-1-2-1-windows", "platform_slugs": ["windows"], "name": "Tend_1.2.1_x64-setup.exe", "bytes": 4644969, "format": "EXE", "external_url": "https://github.com/mobin14012/tend/releases/download/v1.2.1/Tend_1.2.1_x64-setup.exe" }]
+        },
+        {
+          "version": "1.2.0",
+          "published_at": "2026-12-20T10:33:02Z",
+          "notes": "Introduced local notes and a more compact floating widget.",
+          "notes_url": "https://github.com/mobin14012/tend/releases/tag/v1.2.0",
+          "files": [{ "id": "tend-1-2-0-windows", "platform_slugs": ["windows"], "name": "Tend_1.2.0_x64-setup.exe", "bytes": 4644451, "format": "EXE", "external_url": "https://github.com/mobin14012/tend/releases/download/v1.2.0/Tend_1.2.0_x64-setup.exe" }]
+        }
+      ]
+    },
+    {
+      "slug": "studyguard",
+      "name": "StudyGuard",
+      "category_slug": "study-focus",
+      "platform_slugs": ["windows"],
+      "short_description": "A private study timer that counts the time you spend in the Windows apps and websites you choose.",
+      "description": "Choose the apps and websites that count toward a study session. StudyGuard waits when you switch away from approved work. See how your minutes add up with daily goals, study history and analytics, or check your session from the compact floating timer. Study history stays on your PC.",
+      "tagline": "Make room for real focus.",
+      "keywords": ["study timer", "analytics", "PDF", "Chrome", "Edge", "desktop"],
+      "icon": "/media/studyguard/mark.svg",
+      "theme": "lavender",
+      "screenshots": [
+        { "url": "/media/studyguard/overview.png", "alt": "StudyGuard’s dashboard with a focus timer, daily goal and recent activity.", "width": 1440, "height": 1076 },
+        { "url": "/media/studyguard/mini.png", "alt": "StudyGuard’s floating mini timer showing Resume and Finish controls.", "width": 259, "height": 90 },
+        { "url": "/media/studyguard/analytics.png", "alt": "StudyGuard’s study-time chart and monthly activity calendar.", "width": 708, "height": 432 }
+      ],
+      "requirements": "Windows 10 or 11, 64-bit. Chrome or Edge for optional browser tracking.",
+      "installation": "Run the Windows installer, then open StudyGuard from the Start menu. To track websites, open Approved Resources → Browser tracking and follow the setup guide for the included Chrome or Edge extension.",
+      "limitations": "The installer is unsigned and Windows may show a SmartScreen warning.",
+      "website_url": "https://mobin14012.github.io/StudyGuard/",
+      "documentation_url": "https://github.com/mobin14012/StudyGuard#install-on-windows",
+      "support_url": "https://github.com/mobin14012/StudyGuard/issues",
+      "featured": true,
+      "created_at": "2026-12-02T11:06:48Z",
+      "updated_at": "2026-12-20T13:15:24Z",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "published_at": "2026-12-20T13:15:24Z",
+          "notes": "Version 1.1.0 brings a redesigned dashboard, an easier way to explore your study history, and a refreshed mini timer.",
+          "notes_url": "https://github.com/mobin14012/StudyGuard/releases/tag/v1.1.0",
+          "files": [{ "id": "studyguard-1-1-0-windows", "platform_slugs": ["windows"], "name": "StudyGuard.Setup.1.1.0.exe", "bytes": 105476303, "format": "EXE", "external_url": "https://github.com/mobin14012/StudyGuard/releases/download/v1.1.0/StudyGuard.Setup.1.1.0.exe" }]
+        },
+        {
+          "version": "1.0.0",
+          "published_at": "2026-12-02T11:06:48Z",
+          "notes": "Includes the floating timer, automatic PDF counting and the Chrome and Edge extensions.",
+          "notes_url": "https://github.com/mobin14012/StudyGuard/releases/tag/v1.0.0",
+          "files": [{ "id": "studyguard-1-0-0-windows", "platform_slugs": ["windows"], "name": "StudyGuard.Setup.1.0.0.exe", "bytes": 105238251, "format": "EXE", "external_url": "https://github.com/mobin14012/StudyGuard/releases/download/v1.0.0/StudyGuard.Setup.1.0.0.exe" }]
+        }
+      ]
+    },
+    {
+      "slug": "manga-scroll-controller",
+      "name": "Manga Scroll Controller",
+      "category_slug": "reading",
+      "platform_slugs": ["chrome", "brave"],
+      "short_description": "A Chrome and Brave extension for reading manga, webcomics and long pages with a floating scroll controller and custom shortcuts.",
+      "description": "Click Up or Down for one step, hold to keep scrolling, or map keys that suit you. Move or minimise the controller to keep it out of the way. You can choose Direct, Keyboard Compatibility or Hybrid scrolling, and preferences stay on your device.",
+      "tagline": "Read at your own pace.",
+      "keywords": ["browser extension", "manga", "webcomics", "scroll reader", "keyboard shortcuts", "open source"],
+      "icon": "/media/manga-scroll-controller/icon.png",
+      "theme": "lavender",
+      "screenshots": [
+        { "url": "/media/manga-scroll-controller/controller.png", "alt": "Manga Scroll Controller’s floating Up and Down controls.", "width": 1060, "height": 460 },
+        { "url": "/media/manga-scroll-controller/settings.png", "alt": "The extension settings show K for Scroll up and I for Scroll down.", "width": 460, "height": 924 }
+      ],
+      "requirements": "Chrome or Brave. Download and install the extension as an unpacked ZIP.",
+      "installation": "Extract the ZIP. Open the browser’s extensions page, turn on Developer mode, choose Load unpacked, then select the folder containing manifest.json. Pin the extension and open a reading page.",
+      "limitations": "Internal browser pages block extension injection. Some embedded readers may need to be opened in their own tab.",
+      "website_url": "https://mobin14012.github.io/manga-scroll-controller/",
+      "demo_url": "https://mobin14012.github.io/manga-scroll-controller/#demo",
+      "documentation_url": "https://mobin14012.github.io/manga-scroll-controller/#install",
+      "support_url": "https://github.com/mobin14012/manga-scroll-controller/issues",
+      "featured": false,
+      "created_at": "2026-12-20T19:15:40Z",
+      "updated_at": "2026-12-20T19:15:40Z",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "published_at": "2026-12-20T19:15:40Z",
+          "notes": "Custom Up and Down key assignments, click or hold scrolling, and Direct, Keyboard Compatibility and Hybrid modes.",
+          "notes_url": "https://github.com/mobin14012/manga-scroll-controller/releases/tag/v1.1.0",
+          "files": [{ "id": "manga-scroll-controller-1-1-0", "platform_slugs": ["chrome", "brave"], "name": "manga-scroll-controller-1.1.0.zip", "bytes": 21399, "format": "ZIP", "external_url": "https://github.com/mobin14012/manga-scroll-controller/releases/download/v1.1.0/manga-scroll-controller-1.1.0.zip" }]
+        }
+      ]
+    }
+  ]
+}

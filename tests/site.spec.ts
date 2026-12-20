@@ -1,0 +1,89 @@
+import { expect, test } from '@playwright/test';
+
+test('homepage navigation renders real previews, and search finds description metadata', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('response', (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+  await page.goto('./');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Good tools for everyday work.' })).toBeVisible();
+  const featured = page.getByRole('region', { name: 'Featured products' });
+  await expect(featured.getByRole('heading', { name: 'Tend', exact: true })).toBeVisible();
+  await expect(featured.getByRole('heading', { name: 'StudyGuard', exact: true })).toBeVisible();
+  const screenshot = featured.getByAltText(/Tend’s Today view/);
+  await screenshot.scrollIntoViewIfNeeded();
+  await expect(screenshot).toHaveJSProperty('complete', true);
+  expect(await screenshot.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+  await page.getByRole('searchbox', { name: 'Search products' }).fill('analytics');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'StudyGuard', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tend', exact: true })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('catalogue combines filters, handles empty results, and sorts', async ({ page }) => {
+  await page.goto('products/');
+  await page.getByRole('searchbox').fill('floating');
+  await page.getByLabel('Category').selectOption('productivity');
+  await page.getByLabel('Platform').selectOption('windows');
+  await page.getByLabel('Sort by').selectOption('name');
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page).toHaveURL(/q=floating.*category=productivity.*platform=windows.*sort=name/);
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText(['Tend']);
+  await page.getByLabel('Category').selectOption('study-focus');
+  await page.getByRole('searchbox').fill('rainbow');
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page.getByRole('heading', { name: 'No matching products' })).toBeVisible();
+  await page.getByRole('link', { name: 'Clear filters' }).click();
+  await page.getByLabel('Sort by').selectOption('name');
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText(['Manga Scroll Controller', 'StudyGuard', 'Tend']);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});
+
+test('Tend and StudyGuard use their official designs and link to release history', async ({ page }) => {
+  await page.goto('products/');
+  await page.getByRole('link', { name: 'Explore Tend' }).click();
+  await expect(page.getByRole('heading', { name: 'A little room to think.' })).toBeVisible();
+  await expect(page.locator('link[href$="/media/tend/style.css"]')).toHaveAttribute('rel', 'stylesheet');
+  await expect(page.getByRole('link', { name: 'Download for Windows' }).first()).toHaveAttribute('href', /github\.com\/mobin14012\/tend\/releases\/download\/v1\.2\.1/);
+  await page.getByRole('link', { name: 'All products' }).click();
+  await page.getByRole('link', { name: 'Explore StudyGuard' }).click();
+  await expect(page.getByRole('heading', { name: 'Make room for real focus.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Distraction' }).click();
+  await expect(page.getByText('Not counted')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download for Windows' })).toHaveAttribute('href', /github\.com\/mobin14012\/StudyGuard\/releases\/download\/v1\.1\.0/);
+  await page.getByRole('link', { name: 'All versions' }).click();
+  await expect(page.getByRole('heading', { name: 'Version 1.0.0' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Download StudyGuard 1\.1\.0/ })).toHaveAttribute('href', /github\.com\/mobin14012\/StudyGuard\/releases\/download\/v1\.1\.0/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});
+
+test('Manga is discoverable by platform and its official reader demo works', async ({ page }) => {
+  await page.goto('products/?platform=brave');
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText(['Manga Scroll Controller']);
+  await page.getByRole('link', { name: 'Explore Manga Scroll Controller' }).click();
+  await expect(page.getByRole('heading', { name: 'Read at your own pace.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download extension ZIP' }).first()).toHaveAttribute('href', /manga-scroll-controller-1\.1\.0\.zip$/);
+  const reader = page.getByRole('region', { name: 'Sample comic chapter' });
+  await page.getByRole('button', { name: 'Scroll demo down' }).click();
+  await expect.poll(() => reader.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});
+
+test('static export has product routes, SEO and a useful 404', async ({ page, request }) => {
+  expect((await page.goto('products/not-a-product/'))?.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  const sitemap = await request.get('sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  if (process.env.SITE_URL) {
+    expect(await sitemap.text()).toContain('/products/manga-scroll-controller/');
+    await page.goto('products/studyguard/');
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `${process.env.SITE_URL}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/products/studyguard/`);
+  }
+});
