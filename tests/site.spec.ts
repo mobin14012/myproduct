@@ -29,8 +29,10 @@ test('homepage navigation renders real previews, and search finds description me
 test('homepage motion settles, respects reduced motion, and stays off the catalogue', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
-  const mark = page.locator('.site-header .brand-mark');
-  expect(await mark.evaluate((element) => getComputedStyle(element, '::before').animationName)).toBe('home-orbit');
+  const hero = page.locator('.hero');
+  const ringOpacity = () => hero.evaluate((element) => Number(getComputedStyle(element, '::before').opacity));
+  expect(await hero.evaluate((element) => getComputedStyle(element, '::before').animationName)).toBe('home-orbit');
+  await expect.poll(ringOpacity).toBeGreaterThan(.5);
   const headline = page.getByRole('heading', { level: 1 });
   await expect(headline).toHaveCSS('animation-name', 'home-arrive');
   await expect(headline).toHaveCSS('opacity', '1');
@@ -38,9 +40,15 @@ test('homepage motion settles, respects reduced motion, and stays off the catalo
   await expect(card).toHaveCSS('animation-timeline', 'view()');
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS('opacity', '1');
+  await expect.poll(ringOpacity).toBe(0);
+  if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
+    await hero.hover();
+    await expect.poll(ringOpacity).toBeGreaterThan(.5);
+  }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(headline).toHaveCSS('animation-name', 'none');
   await expect(card).toHaveCSS('animation-name', 'none');
+  expect(await hero.evaluate((element) => getComputedStyle(element, '::before').content)).toBe('none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('products/');
   await expect(page.locator('.product-card').first()).toHaveCSS('animation-name', 'none');
