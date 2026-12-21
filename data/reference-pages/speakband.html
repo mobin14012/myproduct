@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfcff">
+  <meta name="description" content="Try an interactive IELTS-style speaking prompt, then download SpeakBand AI for guided Windows practice and transcript-based feedback.">
+  <title>SpeakBand AI — Find your speaking rhythm</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap" id="top">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt=""> SpeakBand <span>AI</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#studio">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#setup">Setup</a>
+      <a class="nav-download" href="#download">Download <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="label"><span class="dot"></span> Windows desktop app <span class="label-divider"></span> v{{version}}</p>
+        <h1 id="hero-title">Find your <em>speaking rhythm.</em></h1>
+        <p class="hero-description">Hear an examiner question, answer in your own words, and see what to practise next. Get comfortable with all three parts of an IELTS-style speaking test.</p>
+        <div class="actions">
+          <a class="button primary" href="#download">Get the Windows app <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#studio">Try a sample question <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-note">Windows x64 · ChatGPT account · No API key for local ChatGPT mode</p>
+      </div>
+
+      <section class="studio" id="studio" aria-labelledby="studio-title">
+        <header class="studio-head">
+          <div>
+            <p class="label"><span class="dot"></span> Interactive preview</p>
+            <h2 id="studio-title">The speaking room</h2>
+          </div>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </header>
+        <div class="studio-body">
+          <div class="parts" id="parts" role="group" aria-label="Choose a speaking part" hidden>
+            <button type="button" data-part="0" aria-pressed="true"><span>01</span> Interview</button>
+            <button type="button" data-part="1" aria-pressed="false"><span>02</span> Cue card</button>
+            <button type="button" data-part="2" aria-pressed="false"><span>03</span> Discussion</button>
+          </div>
+          <div class="prompt" aria-live="polite" aria-atomic="true">
+            <p class="label" id="part-label">Part 1 · Interview</p>
+            <p class="question" id="question">What do you like most about where you live?</p>
+            <p class="prompt-tip" id="prompt-tip">Give a reason and one short example.</p>
+          </div>
+          <div class="studio-actions" id="studio-actions" hidden>
+            <button class="button listen" id="listen" type="button"><span aria-hidden="true">▷</span> <span id="listen-label">Hear question</span></button>
+            <button class="button timer-button" id="timer-button" type="button">Start 15-sec timer</button>
+          </div>
+          <div class="meter" id="meter" hidden>
+            <progress id="progress" value="0" max="15" aria-label="Practice time elapsed"></progress>
+            <span id="clock" role="timer" aria-label="Time remaining">0:15</span>
+          </div>
+          <p class="studio-status" id="studio-status" role="status">Say your answer out loud. This preview doesn’t record.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="section wrap" id="features" aria-labelledby="features-title">
+      <header class="section-heading">
+        <p class="label">Inside the app</p>
+        <h2 id="features-title">From small talk to big ideas.</h2>
+        <p>Rehearse the format, then look back at the words you actually used.</p>
+      </header>
+      <div class="features">
+        <article class="feature from-left" data-reveal>
+          <p class="label"><span class="feature-number">01</span> Interview</p>
+          <h3>Start with what you know.</h3>
+          <p>Get talking with short questions about everyday topics, like where you live and what you do for fun.</p>
+        </article>
+        <article class="feature from-top" data-reveal>
+          <p class="label"><span class="feature-number">02</span> Cue card</p>
+          <h3>Give an idea room to grow.</h3>
+          <p>Take one minute to prepare, then speak for up to two minutes. Add details as you go.</p>
+        </article>
+        <article class="feature from-right" data-reveal>
+          <p class="label"><span class="feature-number">03</span> Discussion</p>
+          <h3>Go beyond your own story.</h3>
+          <p>Explore the bigger questions behind the topic. Explain a point of view and back it up.</p>
+        </article>
+      </div>
+      <aside class="feedback" aria-labelledby="feedback-title" data-reveal>
+        <div>
+          <p class="label">After you speak</p>
+          <h3 id="feedback-title">Feedback you can practise with.</h3>
+          <p>Review quotes from your transcript and get suggestions for vocabulary, grammar, and how you connect ideas.</p>
+        </div>
+        <figure>
+          <figcaption class="label">Example feedback</figcaption>
+          <blockquote>“I go there because it’s quiet and I can read.”</blockquote>
+          <p>Build on this reason with one specific detail about the place.</p>
+        </figure>
+      </aside>
+    </section>
+
+    <section class="setup section" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <p class="label">Your first session</p>
+          <h2 id="setup-title">Get from download to speaking.</h2>
+        </header>
+        <ol class="steps">
+          <li><span class="step-number" aria-hidden="true">01</span><h3>Install SpeakBand</h3><p>Run the Windows x64 installer and open SpeakBand AI from the Start menu.</p></li>
+          <li><span class="step-number" aria-hidden="true">02</span><h3>Connect ChatGPT</h3><p>Choose <strong>Sign in with ChatGPT</strong> and finish in your browser. OpenAI may show <strong>Codex</strong> on its consent screen.</p></li>
+          <li><span class="step-number" aria-hidden="true">03</span><h3>Choose your practice</h3><p>Check your mic, then start a full mock, shorter practice session, or quick drill.</p></li>
+        </ol>
+        <div class="faq" aria-label="Common questions">
+          <details><summary>Does SpeakBand give me an IELTS band?</summary><p>SpeakBand gives educational estimates from your transcript. It doesn’t assess pronunciation or award an overall IELTS Speaking band.</p></details>
+          <details><summary>What happens to my recordings?</summary><p>The desktop app sends recordings to ChatGPT for transcription and keeps transcripts and reports locally. The website preview doesn’t request your microphone.</p></details>
+          <details><summary>Do I need to install Codex?</summary><p>No. The Windows app has its own browser sign-in. You can use your existing ChatGPT account; you don’t need a separate Codex CLI installation or API key.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="download" aria-labelledby="download-title">
+      <div class="download">
+        <div>
+          <p class="label">SpeakBand AI v{{version}}</p>
+          <h2 id="download-title">Make time to speak.</h2>
+          <p>Get the Windows desktop app and take your next answer out loud.</p>
+        </div>
+        <div class="download-actions">
+          <a class="button primary" href="{{download}}">{{downloadLabel}} <span aria-hidden="true">↓</span></a>
+          <p>64-bit · Unsigned installer</p>
+          <a href="{{releaseNotes}}">Release notes <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="32" alt=""> SpeakBand <span>AI</span></a>
+    <p>Independent IELTS-style practice.</p>
+    <p>Studio photo: <a href="https://unsplash.com/photos/F6erq45SqLU">Flipsnack</a></p>
+    <nav aria-label="Catalogue links"><a href="{{catalogue}}">All products</a> · <a href="{{history}}">All versions</a></nav>
+    <a href="https://github.com/mobin14012/speakband">GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

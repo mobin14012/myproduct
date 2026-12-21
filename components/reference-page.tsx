@@ -12,6 +12,7 @@ const references = {
   tend: { stylesheet: 'style.css', script: undefined },
   studyguard: { stylesheet: 'styles.css', script: 'site.js' },
   'manga-scroll-controller': { stylesheet: 'styles.css', script: 'demo.js' },
+  speakband: { stylesheet: 'style.css', script: 'preview.js' },
 };
 type ReferenceSlug = keyof typeof references;
 

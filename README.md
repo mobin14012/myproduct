@@ -2,7 +2,7 @@
 
 **Live site:** [Mobin Software](https://mobin14012.github.io/myproduct/)
 
-A static product showcase for Tend, StudyGuard and Manga Scroll Controller. Each product page uses the design and assets from its official site. StudyGuard’s focus demo and Manga Scroll Controller’s reader demo run locally in the browser. **All versions** opens the shared release history.
+A static product showcase for Tend, StudyGuard, Manga Scroll Controller, and SpeakBand AI. Each product page uses the design and assets from its official site. Interactive previews run in the browser. **All versions** opens the shared release history.
 
 ## Run locally
 

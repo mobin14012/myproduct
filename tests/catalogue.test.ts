@@ -16,7 +16,7 @@ test('filters compose and survive pagination', () => {
 test('sorting applies before pagination and malformed filters use defaults', () => {
   assert.deepEqual(parseFilters({ q: ['x', 'y'], page: '-2', sort: 'random()', platform: '../etc' }), parseFilters({}));
   assert.equal(filterProducts(catalogueCards, parseFilters({ sort: 'name' }), false, 1).products[0].slug, 'manga-scroll-controller');
-  assert.equal(filterProducts(catalogueCards, parseFilters({ sort: 'name', page: '2' }), false, 1).products[0].slug, 'studyguard');
+  assert.equal(filterProducts(catalogueCards, parseFilters({ sort: 'name', page: '2' }), false, 1).products[0].slug, 'speakband');
   assert.equal(filterProducts(catalogueCards, parseFilters({ sort: 'name-desc' }), false, 1).products[0].slug, 'tend');
   assert.deepEqual(filterProducts([], parseFilters({})), { total: 0, products: [] });
 });

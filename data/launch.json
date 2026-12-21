@@ -128,6 +128,40 @@
           "files": [{ "id": "manga-scroll-controller-1-1-0", "platform_slugs": ["chrome", "brave"], "name": "manga-scroll-controller-1.1.0.zip", "bytes": 21399, "format": "ZIP", "external_url": "https://github.com/mobin14012/manga-scroll-controller/releases/download/v1.1.0/manga-scroll-controller-1.1.0.zip" }]
         }
       ]
+    },
+    {
+      "slug": "speakband",
+      "name": "SpeakBand AI",
+      "category_slug": "study-focus",
+      "platform_slugs": ["windows"],
+      "short_description": "Practise IELTS-style speaking on Windows with examiner questions, timed exercises, and feedback based on your transcript.",
+      "description": "Rehearse all three parts of an IELTS-style speaking test: interview, cue card, and discussion. Hear a question, practise your answer aloud, and review transcript-based suggestions for vocabulary, grammar, and connecting ideas.",
+      "tagline": "Find your speaking rhythm.",
+      "keywords": ["IELTS", "English speaking practice", "language learning", "speaking test", "transcript feedback", "desktop"],
+      "icon": "/media/speakband/mark.svg",
+      "theme": "lavender",
+      "screenshots": [
+        { "url": "/media/speakband/speaking-preview.webp", "alt": "SpeakBand AI’s online speaking preview with a sample interview prompt, speaking-part choices, and a practice timer.", "width": 1152, "height": 1106 }
+      ],
+      "requirements": "Windows x64, a microphone for spoken answers, and a ChatGPT account for local ChatGPT mode. That mode does not require an API key or a separate Codex CLI installation.",
+      "installation": "Run the Windows x64 installer and open SpeakBand AI from the Start menu. Select Sign in with ChatGPT and finish in your browser, then check your microphone and choose a practice session.",
+      "limitations": "The installer is unsigned. Feedback is based on the transcript; it does not assess pronunciation or award an overall IELTS Speaking band.",
+      "website_url": "https://mobin14012.github.io/speakband/",
+      "demo_url": "https://mobin14012.github.io/speakband/#studio",
+      "documentation_url": "https://mobin14012.github.io/speakband/#setup",
+      "support_url": "https://github.com/mobin14012/speakband/issues",
+      "featured": false,
+      "created_at": "2026-12-21T13:37:13Z",
+      "updated_at": "2026-12-21T13:38:24Z",
+      "releases": [
+        {
+          "version": "0.2.1",
+          "published_at": "2026-12-21T13:38:24Z",
+          "notes": "Windows x64 release with browser sign-in for existing ChatGPT accounts. Local ChatGPT mode does not need an API key or a separate Codex CLI installation.",
+          "notes_url": "https://github.com/mobin14012/speakband/releases/tag/v0.2.1",
+          "files": [{ "id": "speakband-0-2-1-windows", "platform_slugs": ["windows"], "name": "SpeakBand-AI-0.2.1-Windows-x64.exe", "bytes": 121716424, "format": "EXE", "external_url": "https://github.com/mobin14012/speakband/releases/download/v0.2.1/SpeakBand-AI-0.2.1-Windows-x64.exe" }]
+        }
+      ]
     }
   ]
 }

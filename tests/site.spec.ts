@@ -70,7 +70,7 @@ test('catalogue combines filters, handles empty results, and sorts', async ({ pa
   await page.getByRole('link', { name: 'Clear filters' }).click();
   await page.getByLabel('Sort by').selectOption('name');
   await page.getByRole('button', { name: 'Apply filters' }).click();
-  await expect(page.getByRole('heading', { level: 3 })).toHaveText(['Manga Scroll Controller', 'StudyGuard', 'Tend']);
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText(['Manga Scroll Controller', 'SpeakBand AI', 'StudyGuard', 'Tend']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
 });
 
@@ -104,6 +104,24 @@ test('Manga is discoverable by platform and its official reader demo works', asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
 });
 
+test('SpeakBand is searchable and keeps its speaking preview and installer link', async ({ page }) => {
+  await page.goto('products/?q=ielts&category=study-focus&platform=windows');
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText(['SpeakBand AI']);
+  const preview = page.getByAltText(/SpeakBand AI’s online speaking preview/);
+  await expect(preview).toHaveJSProperty('complete', true);
+  expect(await preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('link', { name: 'Explore SpeakBand AI' }).click();
+  await expect(page.getByRole('heading', { name: 'Find your speaking rhythm.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Cue card' }).click();
+  await expect(page.getByText('Describe a place in your community that you enjoy visiting.')).toBeVisible();
+  await page.getByRole('button', { name: 'Start 15-sec timer' }).click();
+  await expect(page.getByRole('button', { name: 'Reset timer' })).toBeVisible();
+  await page.getByRole('button', { name: 'Reset timer' }).click();
+  await expect(page.getByRole('link', { name: 'Download for Windows' })).toHaveAttribute('href', /speakband\/releases\/download\/v0\.2\.1\/SpeakBand-AI-0\.2\.1-Windows-x64\.exe$/);
+  await page.getByRole('link', { name: 'All versions' }).click();
+  await expect(page.getByRole('heading', { name: 'Version 0.2.1' })).toBeVisible();
+});
+
 test('static export has product routes, SEO and a useful 404', async ({ page, request }) => {
   expect((await page.goto('products/not-a-product/'))?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
@@ -120,6 +138,7 @@ test('static export has product routes, SEO and a useful 404', async ({ page, re
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', home);
     expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('"name":"Mobin Software"');
     expect(await sitemap.text()).toContain('/products/manga-scroll-controller/');
+    expect(await sitemap.text()).toContain('/products/speakband/');
     await page.goto('products/studyguard/');
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `${process.env.SITE_URL}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/products/studyguard/`);
   }
