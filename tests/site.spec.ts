@@ -26,6 +26,26 @@ test('homepage navigation renders real previews, and search finds description me
   expect(errors).toEqual([]);
 });
 
+test('homepage motion settles, respects reduced motion, and stays off the catalogue', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./');
+  const mark = page.locator('.site-header .brand-mark');
+  expect(await mark.evaluate((element) => getComputedStyle(element, '::before').animationName)).toBe('home-orbit');
+  const headline = page.getByRole('heading', { level: 1 });
+  await expect(headline).toHaveCSS('animation-name', 'home-arrive');
+  await expect(headline).toHaveCSS('opacity', '1');
+  const card = page.locator('.featured .product-card').first();
+  await expect(card).toHaveCSS('animation-timeline', 'view()');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveCSS('opacity', '1');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(headline).toHaveCSS('animation-name', 'none');
+  await expect(card).toHaveCSS('animation-name', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('products/');
+  await expect(page.locator('.product-card').first()).toHaveCSS('animation-name', 'none');
+});
+
 test('catalogue combines filters, handles empty results, and sorts', async ({ page }) => {
   await page.goto('products/');
   await page.getByRole('searchbox').fill('floating');
