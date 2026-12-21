@@ -7,10 +7,25 @@ import { catalogueCards, facets } from '@/lib/products';
 import { site, siteOrigin, sitePath } from '@/lib/site';
 
 const origin = siteOrigin();
+const canonical = origin ? `${origin}${sitePath('/')}` : undefined;
+const title = `${site.name} — Apps & Downloads`;
+const verification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
-  alternates: origin ? { canonical: `${origin}${sitePath('/')}` } : undefined,
-  openGraph: { title: site.name, description: site.description, type: 'website', url: origin ? `${origin}${sitePath('/')}` : undefined },
+  title: { absolute: title },
+  alternates: canonical ? { canonical } : undefined,
+  openGraph: { title, siteName: site.name, description: site.description, type: 'website', url: canonical },
+  verification: verification ? { google: verification } : undefined,
 };
+
+const siteIdentity = canonical ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: canonical,
+  description: site.description,
+  publisher: { '@type': 'Person', name: 'Mobin', sameAs: [site.github] },
+} : undefined;
 
 export default function Home() {
   const filters = parseFilters({});
@@ -19,10 +34,11 @@ export default function Home() {
   const { categories } = facets;
   return (
     <>
+      {siteIdentity && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteIdentity).replace(/</g, '\\u003c') }} />}
       <section className="wrap hero" aria-labelledby="home-title">
-        <p className="hero-kicker"><span className="dot" /> INDEPENDENT SOFTWARE BY MOBIN</p>
+        <p className="hero-kicker"><span className="dot" /> {site.name}</p>
         <h1 id="home-title">Good tools for<br /><em>everyday work.</em></h1>
-        <p className="hero-description">Explore my apps, find the latest releases, and download the tools that fit your day.</p>
+        <p className="hero-description">Discover Windows apps and browser extensions built by Mobin, and download the latest releases.</p>
         <CatalogueSearch />
         <a className="hero-link" href={sitePath('/products/')}>Browse all products <Icon name="arrow" /></a>
       </section>

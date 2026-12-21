@@ -1,6 +1,6 @@
 export const site = {
-  name: 'Mobin’s Software',
-  description: 'Explore and download software by Mobin. See how each app works, find the latest release, and get the right download for your device.',
+  name: 'Mobin Software',
+  description: 'Download independent Windows apps and browser extensions by Mobin. Explore official screenshots, installation guides, and the latest releases.',
   github: 'https://github.com/mobin14012',
 };
 

@@ -81,7 +81,16 @@ test('static export has product routes, SEO and a useful 404', async ({ page, re
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
   const sitemap = await request.get('sitemap.xml');
   expect(sitemap.status()).toBe(200);
+  await page.goto('./');
+  await expect(page).toHaveTitle('Mobin Software — Apps & Downloads');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Windows apps and browser extensions by Mobin/);
+  if (process.env.GOOGLE_SITE_VERIFICATION) {
+    await expect(page.locator('head meta[name="google-site-verification"]')).toHaveAttribute('content', process.env.GOOGLE_SITE_VERIFICATION);
+  }
   if (process.env.SITE_URL) {
+    const home = `${process.env.SITE_URL}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/`;
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', home);
+    expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('"name":"Mobin Software"');
     expect(await sitemap.text()).toContain('/products/manga-scroll-controller/');
     await page.goto('products/studyguard/');
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `${process.env.SITE_URL}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/products/studyguard/`);

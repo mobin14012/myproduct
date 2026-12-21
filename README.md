@@ -1,4 +1,6 @@
-# Mobin’s Software
+# Mobin Software
+
+**Live site:** [Mobin Software](https://mobin14012.github.io/myproduct/)
 
 A static product showcase for Tend, StudyGuard and Manga Scroll Controller. Each product page uses the design and assets from its official site. StudyGuard’s focus demo and Manga Scroll Controller’s reader demo run locally in the browser. **All versions** opens the shared release history.
 
@@ -20,6 +22,10 @@ Open <http://localhost:3000>. To preview the files that will be published, run `
 3. In **Actions**, run **Publish catalogue to GitHub Pages**. Subsequent pushes to `main` rebuild the site.
 
 The workflow uses the Pages URL and repository path automatically. It publishes `out/` and needs no database, storage account, or application secrets. For a local preview of a repository subpath, copy `.env.example` to `.env.local` and set `SITE_URL` to the origin and `NEXT_PUBLIC_BASE_PATH` to the repository path before building.
+
+### Google Search Console
+
+Add `https://mobin14012.github.io/myproduct/` as a **URL-prefix** property in [Google Search Console](https://search.google.com/search-console/). Choose **HTML tag**, and set its `content` value as the repository Actions variable `GOOGLE_SITE_VERIFICATION`. Run the Pages workflow again before clicking **Verify**. After verification, submit `sitemap.xml` in **Sitemaps** and request indexing for the homepage with **URL Inspection**.
 
 ## Manage products and downloads
 
