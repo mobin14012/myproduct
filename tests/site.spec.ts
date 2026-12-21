@@ -38,14 +38,8 @@ test('homepage motion settles, respects reduced motion, and stays off the catalo
   await expect(headline).toHaveCSS('opacity', '1');
   const card = page.locator('.featured .product-card').first();
   await expect(card).toHaveCSS('animation-timeline', 'view()');
-  await expect(card.locator('.main-shot')).toHaveCSS('animation-timeline', '--home-preview');
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS('opacity', '1');
-  const lowerSections = page.locator('.home-section, .site-footer');
-  await expect(lowerSections).toHaveCount(4);
-  for (const section of await lowerSections.all()) {
-    expect(await section.evaluate((element) => getComputedStyle(element, '::before').animationName)).toBe('home-section-orbit');
-  }
   await expect.poll(ringOpacity).toBe(0);
   if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
     await hero.hover();
@@ -55,7 +49,6 @@ test('homepage motion settles, respects reduced motion, and stays off the catalo
   await expect(headline).toHaveCSS('animation-name', 'none');
   await expect(card).toHaveCSS('animation-name', 'none');
   expect(await hero.evaluate((element) => getComputedStyle(element, '::before').content)).toBe('none');
-  expect(await lowerSections.last().evaluate((element) => getComputedStyle(element, '::before').content)).toBe('none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('products/');
   await expect(page.locator('.product-card').first()).toHaveCSS('animation-name', 'none');

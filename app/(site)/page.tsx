@@ -42,7 +42,7 @@ export default function Home() {
         <CatalogueSearch />
         <a className="hero-link" href={sitePath('/products/')}>Browse all products <Icon name="arrow" /></a>
       </section>
-      <section className="wrap featured home-section" aria-labelledby="featured-title">
+      <section className="wrap featured" aria-labelledby="featured-title">
         <div className="section-heading section-heading-row">
           <div>
             <p className="eyebrow">THE SOFTWARE SHELF</p>
@@ -54,7 +54,7 @@ export default function Home() {
           ? <div className="product-grid featured-grid">{featured.products.map((product) => <ProductCard key={product.slug} product={product} featured />)}</div>
           : <div className="empty"><Icon name="box" /><h3>No featured products yet</h3><p>Published products appear in the catalogue.</p></div>}
       </section>
-      {categories.length > 0 && <section className="wrap category-section home-section" aria-labelledby="categories-title">
+      {categories.length > 0 && <section className="wrap category-section" aria-labelledby="categories-title">
         <div>
           <p className="eyebrow">FIND YOUR FIT</p>
           <h2 id="categories-title">Browse by category</h2>
@@ -65,7 +65,7 @@ export default function Home() {
           </li>)}
         </ul>
       </section>}
-      {recent.products.length > 0 && <section className="wrap recent home-section" aria-labelledby="recent-title">
+      {recent.products.length > 0 && <section className="wrap recent" aria-labelledby="recent-title">
         <p className="eyebrow">THE LATEST ADDITIONS</p>
         <h2 id="recent-title">Recently added</h2>
         <ul className="recent-list">
